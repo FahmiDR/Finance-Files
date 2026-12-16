@@ -1,0 +1,19 @@
+<template>
+  <aside class="rail">
+    <div class="brand"><img src="/fw.svg" alt="FW"/><div><strong>FinanceWeb<span>.</span></strong><small>PERSONAL WORKSPACE</small></div></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="links" aria-label="Main navigation">
+      <button v-for="item in pages" :key="item.id" :class="{active:page===item.id}" :aria-current="page===item.id?'page':undefined" @click="$emit('changePage',item.id)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path :d="item.path"/></svg><span>{{item.label}}</span></button>
+    </nav>
+    <div class="rail-bottom"><div class="profile"><span class="avatar" :style="{background:memberColors[currentUser]+'25'}">{{memberAvatars[currentUser]}}</span><div><strong>{{currentUser}}</strong><small>Family member</small></div></div><button class="btn btn-ghost switch" @click="$emit('logout')">Switch account ↗</button></div>
+  </aside>
+</template>
+<script setup>
+defineProps(['currentUser','page','memberColors','memberAvatars'])
+defineEmits(['changePage','logout'])
+const pages=[{id:'dashboard',label:'Overview',path:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'},{id:'trips',label:'Trips',path:'M3 4h2l2 12h12l2-9H6 M9 21h.01 M18 21h.01'},{id:'budgets',label:'Budgets',path:'M3 7h18v14H3z M3 7V4h15v3 M16 12h5v4h-5z'},{id:'recap',label:'Reports',path:'M4 3v18h17 M8 16v-4 M13 16V7 M18 16V4'},{id:'memory',label:'AI Memory',path:'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M5 5l3 3 M16 16l3 3 M19 5l-3 3 M8 16l-3 3 M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8'}]
+</script>
+<style scoped>
+.rail{position:fixed;inset:0 auto 0 0;width:244px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:30px 18px;z-index:100}.brand{display:flex;align-items:center;gap:11px;padding:0 5px 44px}.brand img{width:43px;height:43px}.brand strong{font-size:19px;letter-spacing:-.8px;white-space:nowrap}.brand strong span{color:var(--accent)}small{display:block;font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.5px}.nav-caption{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700;padding:0 13px 12px}.links{display:grid;gap:6px}.links button{background:none;border:0;border-radius:10px;display:flex;align-items:center;gap:12px;padding:13px;color:var(--muted);font:inherit;font-weight:600;cursor:pointer;text-align:left}.links svg{width:20px;height:20px;flex-shrink:0}.links button:hover{background:var(--surface2)}.links button.active{background:#e1eee5;color:#185d43}.rail-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:20px}.profile{display:flex;gap:10px;align-items:center;padding:0 5px 14px}.avatar{display:grid;place-items:center;border-radius:12px;width:40px;height:40px;font-size:20px}.switch{width:100%;justify-content:center}.profile strong{font-size:14px}
+@media(max-width:760px){.rail{position:sticky;top:0;width:100%;height:68px;flex-direction:row;align-items:center;justify-content:space-between;padding:10px 16px;border-right:0;border-bottom:1px solid var(--border)}.brand{padding:0}.brand img{width:35px;height:35px}.brand small,.nav-caption,.profile small,.profile strong{display:none}.rail-bottom{margin:0;padding:0;border:0;display:flex;align-items:center;gap:8px}.profile{padding:0}.switch{width:auto;font-size:11px;padding:8px}.links{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--surface);border-top:1px solid var(--border);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.links button{flex:1;flex-direction:column;gap:5px;font-size:11px;padding:9px 3px;justify-content:center}.brand strong{font-size:16px}}
+</style>
